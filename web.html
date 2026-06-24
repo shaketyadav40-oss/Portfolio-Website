@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shaket Yadav — Resume</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --text: #c9d1d9;
+      --muted: #8b949e;
+      --accent: #58a6ff;
+      --border: rgba(110,118,129,0.35);
+      font-family: system-ui, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at top, rgba(88,166,255,0.12), transparent 35%),
+                  linear-gradient(180deg, #111827 0%, #0b1220 100%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      padding: 28px;
+      border-radius: 24px;
+      background: rgba(19, 23, 30, 0.95);
+      border: 1px solid var(--border);
+    }
+
+    .header-top {
+      display: grid;
+      gap: 24px;
+      align-items: center;
+    }
+
+    @media (min-width: 720px) {
+      .header-top { grid-template-columns: 1fr 0.9fr; }
+      .three-columns { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    .intro-header {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 22px;
+      align-items: center;
+    }
+
+    .intro-text {
+      min-width: 220px;
+    }
+
+    .intro-text p.label {
+      margin: 0 0 10px;
+      color: var(--accent);
+      font-size: 0.82rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .intro-text h1 {
+      margin: 0;
+      font-size: clamp(2rem, 4vw, 3rem);
+      letter-spacing: -0.04em;
+    }
+
+    .intro-text h2 {
+      margin: 10px 0 0;
+      font-size: 1.3rem;
+      font-weight: 700;
+      position: relative;
+      overflow: visible;
+      display: inline-block;
+      letter-spacing: 0.01em;
+      min-height: 2.4rem;
+      line-height: 1.2;
+    }
+
+    .typewriter {
+      position: relative;
+      display: inline-block;
+      overflow: visible;
+      white-space: nowrap;
+      letter-spacing: 0.01em;
+    }
+
+    .typewriter::after {
+      content: '';
+      position: absolute;
+      right: -2px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background-color: var(--accent);
+      animation: blink 0.7s infinite;
+    }
+
+    @keyframes blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+
+    .intro-description {
+      margin: 0;
+      color: var(--muted);
+      max-width: 720px;
+    }
+
+    .tagline {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .tag {
+      padding: 0.6rem 0.95rem;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      background: rgba(88,166,255,0.14);
+      color: #a5d8ff;
+      border: 1px solid rgba(88,166,255,0.2);
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .tag:hover {
+      transform: translateY(-2px) scale(1.02);
+      background: rgba(88,166,255,0.22);
+      border-color: rgba(88,166,255,0.3);
+    }
+
+    .header-right {
+      display: grid;
+      gap: 18px;
+      justify-items: end;
+    }
+
+    .hire-widget, .github-widget {
+      width: 100%;
+      max-width: 320px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 18px 22px;
+      border-radius: 24px;
+      color: var(--text);
+      text-decoration: none;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+    }
+
+    .hire-widget {
+      background: linear-gradient(135deg, rgba(88,166,255,0.16), rgba(19,23,30,0.98));
+      border: 1px solid rgba(88,166,255,0.22);
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      box-shadow: inset 0 0 0 rgba(255,255,255,0.04);
+    }
+
+    .hire-widget::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top right, rgba(88,166,255,0.25), transparent 40%);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .hire-widget:hover {
+      transform: translateY(-3px);
+      background: linear-gradient(135deg, rgba(88,166,255,0.28), rgba(19,23,30,0.98));
+      box-shadow: 0 22px 40px rgba(88,166,255,0.22);
+    }
+
+    .hire-widget:hover::after { opacity: 1; }
+
+    .hire-icon, .github-icon {
+      width: 52px;
+      height: 52px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      color: #fff;
+    }
+
+    .hire-icon {
+      background: linear-gradient(135deg, #58a6ff, #7dd3fc);
+      color: #0d1117;
+      font-size: 1.2rem;
+      box-shadow: 0 20px 34px rgba(88,166,255,0.2);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+    }
+
+    .hire-widget:hover .hire-icon {
+      transform: translateX(3px) scale(1.05);
+      box-shadow: 0 22px 40px rgba(88,166,255,0.28);
+      background: linear-gradient(135deg, #7dd3fc, #58a6ff);
+    }
+
+    .hire-widget p, .github-widget p {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .hire-widget span, .github-widget span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-top: 2px;
+    }
+
+    .github-widget {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid var(--border);
+    }
+
+    .github-widget:hover {
+      transform: translateY(-3px);
+      background: rgba(88,166,255,0.18);
+      box-shadow: 0 20px 36px rgba(88,166,255,0.18);
+    }
+
+    .github-icon {
+      background: linear-gradient(135deg, #9099ff, #5865f2);
+      font-size: 1.4rem;
+    }
+
+    .profile-photo {
+      width: 140px;
+      height: 140px;
+      border-radius: 22px;
+      object-fit: cover;
+      border: 3px solid rgba(88,166,255,0.24);
+      background: #1f2937;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      animation: float-image 6s ease-in-out infinite;
+    }
+
+    .profile-photo:hover {
+      transform: translateY(-4px) scale(1.02);
+      box-shadow: 0 20px 40px rgba(88,166,255,0.25);
+    }
+
+    @keyframes float-image {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .three-columns {
+      display: grid;
+      gap: 16px;
+      margin-top: 28px;
+    }
+
+    .column-card {
+      padding: 22px;
+      border-radius: 22px;
+      background: rgba(24, 30, 38, 0.95);
+      border: 1px solid rgba(88,166,255,0.17);
+      position: relative;
+      overflow: hidden;
+      animation: card-glow 6s ease-in-out infinite;
+    }
+
+    .column-card.animate::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, rgba(88,166,255,0.06), transparent 40%, rgba(128,203,196,0.08));
+      opacity: 0.6;
+      transform: translateX(-100%);
+      animation: shimmer-slide 5s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .column-card.animate > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .column-card h3, .focus-card h3, .project-item h3, .experience-item h3 {
+      margin: 0 0 10px;
+      font-size: 1.05rem;
+      color: var(--accent);
+    }
+
+    .column-card ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    .column-card li {
+      color: var(--text);
+      font-size: 0.98rem;
+    }
+
+    @keyframes card-glow {
+      0%, 100% { box-shadow: 0 0 0 rgba(88,166,255,0); }
+      50% { box-shadow: 0 0 24px rgba(88,166,255,0.18); }
+    }
+
+    @keyframes shimmer-slide {
+      0% { transform: translateX(-100%); opacity: 0; }
+      40% { transform: translateX(-10%); opacity: 0.45; }
+      60% { transform: translateX(10%); opacity: 0.45; }
+      100% { transform: translateX(100%); opacity: 0; }
+    }
+
+    .card {
+      margin-top: 24px;
+      padding: 28px;
+      border-radius: 24px;
+      background: rgba(19, 23, 30, 0.95);
+      border: 1px solid var(--border);
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+      color: #f0f6fc;
+    }
+
+    .section-title h2 {
+      margin: 0;
+      font-size: 1.25rem;
+    }
+
+    .focus-grid, .skill-grid, .project-list, .experience-list {
+      display: grid;
+      gap: 16px;
+    }
+
+    .focus-grid {
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    }
+
+    .skill-grid {
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    }
+
+    .focus-card, .skill-pill, .project-item, .experience-item {
+      background: rgba(88,166,255,0.08);
+      border: 1px solid rgba(88,166,255,0.18);
+      border-radius: 18px;
+      padding: 18px;
+      color: var(--text);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .focus-card {
+      animation: float-slow 10s ease-in-out infinite alternate;
+    }
+
+    .focus-card.web-dev {
+      animation: glow-pulse 6s ease-in-out infinite;
+    }
+
+    .focus-card.data-science {
+      animation: float-slow 7s ease-in-out infinite alternate;
+    }
+
+    .focus-card:hover, .project-item:hover, .experience-item:hover {
+      transform: translateY(-8px) scale(1.01);
+      box-shadow: 0 24px 55px rgba(88,166,255,0.22);
+      border-color: rgba(88,166,255,0.3);
+      background: rgba(88,166,255,0.12);
+    }
+
+    .project-item:hover, .experience-item:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    }
+
+    .project-item p, .experience-item p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .skill-pill {
+      width: fit-content;
+      font-weight: 600;
+      color: #c2e0ff;
+    }
+
+    @keyframes float-slow {
+      from { transform: translateY(0); }
+      to { transform: translateY(-8px); }
+    }
+
+    @keyframes glow-pulse {
+      0%, 100% { box-shadow: 0 0 0 rgba(88,166,255,0); }
+      50% { box-shadow: 0 0 20px rgba(88,166,255,0.15); }
+    }
+
+    .pulse-glow {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .pulse-glow::before {
+      content: '';
+      position: absolute;
+      inset: -6px;
+      background: linear-gradient(90deg, rgba(88,166,255,0.06), rgba(128,203,196,0.08), rgba(88,166,255,0.06));
+      border-radius: 16px;
+      filter: blur(10px);
+      z-index: 0;
+      animation: gradient-sweep 4s linear infinite;
+      pointer-events: none;
+    }
+
+    .pulse-glow > * { position: relative; z-index: 1; }
+
+    @keyframes gradient-sweep {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 200% 50%; }
+    }
+
+    .slide-highlight { position: relative; overflow: hidden; }
+    .slide-highlight::after {
+      content: '';
+      position: absolute;
+      left: -120%;
+      top: 0;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.06), transparent);
+      transform: skewX(-20deg);
+      animation: sweep 3.2s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes sweep {
+      0% { left: -120%; }
+      50% { left: 120%; }
+      100% { left: -120%; }
+    }
+
+    .spotlight {
+      animation: float-slow 6s ease-in-out infinite, glow-pulse 3.6s ease-in-out infinite;
+      box-shadow: 0 12px 30px rgba(88,166,255,0.06);
+    }
+
+    .post {
+      margin-top: 12px;
+      padding: 14px;
+      border-radius: 12px;
+      background: rgba(24,30,38,0.6);
+      border: 1px solid rgba(110,118,129,0.14);
+    }
+
+    .post-body {
+      color: var(--muted);
+      margin-bottom: 10px;
+      white-space: pre-wrap;
+    }
+
+    .post-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .github-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 700;
+      background: #0b1220;
+      color: var(--text);
+      border: 1px solid rgba(110,118,129,0.2);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+    }
+
+    .github-btn:hover {
+      transform: translateY(-3px);
+      background: linear-gradient(90deg, #2d3748, #0f1724);
+      box-shadow: 0 12px 28px rgba(0,0,0,0.35);
+    }
+
+    .metric-grid {
+      display: grid;
+      gap: 16px;
+      margin-bottom: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    }
+
+    .metric-card {
+      padding: 20px;
+      border-radius: 22px;
+      background: rgba(24, 30, 38, 0.95);
+      border: 1px solid rgba(88,166,255,0.18);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .metric-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .metric-card span {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .count-number {
+      font-size: clamp(2rem, 4vw, 2.6rem);
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: -0.04em;
+      line-height: 1;
+    }
+
+    .experience-item .period, .project-item .period {
+      display: inline-flex;
+      color: #8b949e;
+      margin-top: 12px;
+      font-size: 0.94rem;
+      gap: 8px;
+    }
+
+    .cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .cta a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 18px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 600;
+      color: #0d1117;
+      background: var(--accent);
+    }
+
+    .cta a:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(88,166,255,0.18);
+      background: #3b82f6;
+    }
+
+    .footer {
+      margin-top: 32px;
+      padding: 24px 0 12px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .download-resume {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 10px;
+      padding: 12px 20px;
+      border-radius: 999px;
+      color: #0d1117;
+      background: var(--accent);
+      text-decoration: none;
+      font-weight: 700;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .download-resume:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(88,166,255,0.22);
+      background: #7dc4ff;
+    }
+
+    .projects-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 24px;
+      margin-top: 24px;
+    }
+
+    @media (min-width: 768px) {
+      .projects-container {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 1024px) {
+      .projects-container {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .projects-container {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      padding: 24px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, rgba(88,166,255,0.1), rgba(19,23,30,0.98));
+      border: 1px solid rgba(88,166,255,0.2);
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      position: relative;
+      overflow: hidden;
+      height: 100%;
+    }
+
+    .project-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top right, rgba(88,166,255,0.12), transparent 60%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+    }
+
+    .project-card:hover {
+      transform: translateY(-12px);
+      border-color: rgba(88,166,255,0.4);
+      box-shadow: 0 20px 50px rgba(88,166,255,0.25), 
+                  inset 0 1px 0 rgba(255,255,255,0.1);
+      background: linear-gradient(135deg, rgba(88,166,255,0.15), rgba(30,35,45,0.98));
+    }
+
+    .project-card:hover::before {
+      opacity: 1;
+    }
+
+    .project-card > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .project-card-header {
+      margin-bottom: 16px;
+    }
+
+    .project-card h3 {
+      margin: 0 0 8px;
+      font-size: 1.25rem;
+      color: var(--accent);
+      letter-spacing: -0.02em;
+      font-weight: 700;
+    }
+
+    .project-card-description {
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.6;
+      flex-grow: 1;
+    }
+
+    .project-technologies {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .tech-badge {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(88,166,255,0.15);
+      border: 1px solid rgba(88,166,255,0.25);
+      color: #a5d8ff;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    .project-card:hover .tech-badge {
+      background: rgba(88,166,255,0.25);
+      border-color: rgba(88,166,255,0.4);
+      transform: scale(1.05);
+    }
+
+    .project-card-footer {
+      display: flex;
+      gap: 10px;
+      margin-top: auto;
+    }
+
+    .project-github-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #58a6ff, #3b9cff);
+      color: #0d1117;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      border: none;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      flex: 1;
+    }
+
+    .project-github-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(88,166,255,0.3);
+      background: linear-gradient(135deg, #7dd3fc, #58a6ff);
+    }
+
+    .project-github-btn:active {
+      transform: translateY(0);
+    }
+  </style>
+  <script>
+    async function typewriterAnimation(){const e=document.getElementById('typewriter-text'),t='Full Stack Developer';for(;;){for(let n=0;n<=t.length;n++)e.textContent=t.substring(0,n),await new Promise(e=>setTimeout(e,100));await new Promise(e=>setTimeout(e,1500));for(let n=t.length;n>=0;n--)e.textContent=t.substring(0,n),await new Promise(e=>setTimeout(e,50))}}if('loading'===document.readyState)document.addEventListener('DOMContentLoaded',typewriterAnimation);else typewriterAnimation();document.addEventListener('DOMContentLoaded',function(){const e=document.querySelector('.count-number');if(!e)return;const t=Number(e.dataset.target)||0,n=1400,o=Math.max(Math.floor(n/t),1);let r=0;!function e(){r+=1,document.querySelector('.count-number').textContent=r,r<t&&window.setTimeout(e,o)}()});
+  </script>
+</head>
+<body>
+  <header>
+      <div class="header-top">
+        <div class="intro">
+          <div class="intro-header">
+            
+            <img src="/3896FBC1-BB8A-47CC-BE03-5159694B5B38.png" alt="Shaket Yadav" class="profile-photo" />
+            <div class="intro-text">
+              <p class="label">Resume Platform</p>
+              <h1>Shaket Yadav</h1>
+              <h2><span class="typewriter" id="typewriter-text">Full Stack Developer</span></h2>
+            </div>
+          </div>
+          <p class="intro-description">
+            Passionate Full Stack Developer skilled in HTML, CSS, JavaScript, Python, and MERN Stack, building responsive and user-friendly web applications.
+          </p>
+          <div class="tagline">
+            <span class="tag">Java</span>
+            <span class="tag">Python</span>
+            <span class="tag">CSS</span>
+            <span class="tag">HTML</span>
+          <span class="tag">JavaScript</span>
+        </div>
+        </div>
+        <div class="header-right">
+          <a class="github-widget" href="https://github.com/shaketyadav40-oss" target="_blank" rel="noopener noreferrer">
+            <div class="github-icon"></div>
+            <div>
+              <p>GitHub</p>
+              <span>See my work</span>
+            </div>
+          </a>
+          <a class="hire-widget" href="mailto:shaketyadav40@gmail.com">
+            <div class="hire-icon">→</div>
+            <div>
+              <p>Hire Me</p>
+              <span>Ready to work on your next project</span>
+            </div>
+          </a>
+          <div class="three-columns">
+            <div class="column-card animate pulse-glow">
+              <h3>Data Science</h3>
+              <ul><li>Python</li></ul>
+            </div>
+            <div class="column-card animate slide-highlight">
+              <h3>Frontend Skills</h3>
+              <ul>
+                <li>HTML</li>
+                <li>CSS</li>
+              </ul>
+            </div>
+            <div class="column-card animate">
+              <h3>MERN</h3>
+              <ul>
+                <li>JavaScript</li>
+                <li>MERN foundation</li>
+              </ul>
+            </div>
+            <div class="column-card animate">
+              <h3>Backend</h3>
+              <ul><li>Node.js</li></ul>
+            </div>
+            <div class="column-card animate">
+              <h3>Database</h3>
+              <ul><li>MongoDB</li></ul>
+            </div>
+          </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section class="card">
+      <div class="section-title"><h2>Professional Expertise</h2></div>
+      <div class="focus-grid">
+      <div class="focus-card web-dev spotlight">
+            <h3>Full Stack Development</h3>
+            <div class="post">
+              <div class="post-body">Create modern, responsive websites and web applications using HTML, CSS, JavaScript, and MERN Stack technologies.</div>
+              <div class="post-actions"><a class="github-btn" href="https://github.com/shaketyadav40-oss" target="_blank" rel="noopener noreferrer">View GitHub</a></div>
+            </div>
+          </div>
+          <div class="focus-card data-science spotlight">
+            <h3>Data Science & Analysis</h3>
+            <div class="post">
+              <div class="post-body">Work with Python and data analysis tools to extract meaningful insights and improve project outcomes.</div>
+              <div class="post-actions"><a class="github-btn" href="https://github.com/shaketyadav40-oss" target="_blank" rel="noopener noreferrer">View GitHub</a></div>
+            </div>
+          </div>
+          <div class="focus-card">
+            <h3>Real-World Projects Experience</h3>
+            <div class="post">
+              <div class="post-body">Showcase practical projects including Facebook, Netflix, Swiggy, Paytm, OYO clones, Job Portal, and AttendanceHub.</div>
+              <div class="post-actions"><a class="github-btn" href="https://github.com/shaketyadav40-oss" target="_blank" rel="noopener noreferrer">View GitHub</a></div>
+            </div>
+          </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-title"><h2>Education</h2></div>
+    <div class="experience-list">
+      <div class="experience-item">
+        <h3>Bachelor of Technology (B.Tech) in Computer Science</h3>
+        <p>NIMS University Jaipur,  Expected Graduation: 2027</p>
+        <div class="period">Coursework: Data Structures, Web Development, Algorithms</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="section-title"><h2>Achievements</h2></div>
+    <div class="experience-list">
+      <div class="experience-item">
+        <h3>Build 8+ Web Development Projects</h3>
+        <div class="post">
+          <div class="post-body">Strong understanding of HTML, CSS, JavaScript, and DOM.</div>
+          <div class="post-actions"><a class="github-btn" href="https://github.com/shaketyadav40-oss" target="_blank" rel="noopener noreferrer">View GitHub</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="section-title"><h2>Projects</h2></div>
+    <div class="metric-grid">
+      <div class="metric-card">
+        <div>
+          <p>Projects Completed</p>
+          <span class="count-number" data-target="8">0</span>
+        </div>
+      </div>
+    </div>
+    <div class="projects-container">
+      <div class="project-card">
+        <div class="project-card-header">
+          <h3>Facebook Clone</h3>
+        </div>
+        <p class="project-card-description">A full-featured social media platform with user profiles, real-time messaging, feed interactions, and comprehensive user engagement features.</p>
+        <div class="project-technologies">
+          <span class="tech-badge">HTML</span>
+          <span class="tech-badge">CSS</span>
+          <span class="tech-badge">JavaScript</span>
+        </div>
+        <div class="project-card-footer">
+          <a class="project-github-btn" href="https://github.com/shaketyadav40-oss" target="_blank" rel="noopener noreferrer">View Project</a>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-card-header">
+          <h3>Netflix Clone</h3>
+        </div>
+        <p class="project-card-description">A streaming platform replica featuring responsive video grid, smooth animations, and dynamic content filtering with modern UI patterns.</p>
+        <div class="project-technologies">
+          <span class="tech-badge">React</span>
+          <span class="tech-badge">CSS3</span>
+          <span class="tech-badge">JavaScript</span>
+        </div>
+        <div class="project-card-footer">
+          <a class="project-github-btn" href="https://github.com/shaketyadav40-oss" target="_blank" rel="noopener noreferrer">View Project</a>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-card-header">
+          <h3>Swiggy Clone</h3>
+        </div>
+        <p class="project-card-description">Food delivery application with restaurant listings, search functionality, cart management, and order tracking with clean UI.</p>
+        <div class="project-technologies">
+          <span class="tech-badge">React</span>
+          <span class="tech-badge">Redux</span>
+          <span class="tech-badge">Node.js</span>
+        </div>
+        <div class="project-card-footer">
+          <a class="project-github-btn" href="https://github.com/shaketyadav40-oss" target="_blank" rel="noopener noreferrer">View Project</a>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-card-header">
+          <h3>Paytm Clone</h3>
+        </div>
+        <p class="project-card-description">Payment gateway application with secure transaction processing, wallet management, and real-time payment status updates.</p>
+        <div class="project-technologies">
+          <span class="tech-badge">MERN</span>
+          <span class="tech-badge">MongoDB</span>
+          <span class="tech-badge">Express</span>
+        </div>
+        <div class="project-card-footer">
+          <a class="project-github-btn" href="https://github.com/shaketyadav40-oss" target="_blank" rel="noopener noreferrer">View Project</a>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-card-header">
+          <h3>OYO Clone</h3>
+        </div>
+        <p class="project-card-description">Hotel booking platform featuring property listings, advanced search filters, booking system, and review management.</p>
+        <div class="project-technologies">
+          <span class="tech-badge">React</span>
+          <span class="tech-badge">Node.js</span>
+          <span class="tech-badge">MongoDB</span>
+        </div>
+        <div class="project-card-footer">
+          <a class="project-github-btn" href="https://github.com/shaketyadav40-oss" target="_blank" rel="noopener noreferrer">View Project</a>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-card-header">
+          <h3>Job Portal</h3>
+        </div>
+        <p class="project-card-description">Complete job marketplace connecting recruiters and candidates with advanced filtering, application tracking, and profile management.</p>
+        <div class="project-technologies">
+          <span class="tech-badge">MERN</span>
+          <span class="tech-badge">JWT Auth</span>
+          <span class="tech-badge">MongoDB</span>
+        </div>
+        <div class="project-card-footer">
+          <a class="project-github-btn" href="https://github.com/shaketyadav40-oss" target="_blank" rel="noopener noreferrer">View Project</a>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-card-header">
+          <h3>AttendanceHub</h3>
+        </div>
+        <p class="project-card-description">Smart attendance management system with real-time tracking, automated notifications, and comprehensive reporting features.</p>
+        <div class="project-technologies">
+          <span class="tech-badge">React</span>
+          <span class="tech-badge">Node.js</span>
+          <span class="tech-badge">Firebase</span>
+        </div>
+        <div class="project-card-footer">
+          <a class="project-github-btn" href="https://github.com/shaketyadav40-oss" target="_blank" rel="noopener noreferrer">View Project</a>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-card-header">
+          <h3>Amazon Prime Clone</h3>
+        </div>
+        <p class="project-card-description"> </p>
+        <div class="project-technologies">
+          <span class="tech-badge">HTML5</span>
+          <span class="tech-badge">CSS3</span>
+          <span class="tech-badge">JavaScript</span>
+        </div>
+        <div class="project-card-footer">
+          <a class="project-github-btn" href="https://github.com/shaketyadav40-oss" target="_blank" rel="noopener noreferrer">View Project</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="section-title"><h2>Technical Skills</h2></div>
+    <div class="skill-grid">
+      <span class="skill-pill">DOM Manipulation</span>
+      <span class="skill-pill">Python</span>
+      <span class="skill-pill">CSS3</span>
+      <span class="skill-pill">HTML5</span>
+      <span class="skill-pill">JavaScript</span>
+      <span class="skill-pill">GitHub</span>
+      <span class="skill-pill">Git</span>
+      <span class="skill-pill">React.js</span>
+      <span class="skill-pill">Node.js</span>
+      <span class="skill-pill">MongoDB</span>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>©️ 2026 Shaket Yadav | Built with HTML, CSS & JavaScript</p>
+    <a class="download-resume" href="resume.pdf" download>Download Resume</a>
+  </footer>
+</body>
+</html>
